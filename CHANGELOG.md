@@ -61,6 +61,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+- **Known advisories cleared before the name move ships.** `zod` moves from
+  4.3.6 to 4.6.7 (GHSA-mrhx-c7xc-m3w5 — unbounded memory while validating
+  oversized constrained collections); the demo-video toolchain in
+  `docs/remotion/` moves from Remotion 4.0.485 to 4.0.549 and its `fast-uri` /
+  `ws` override floors rise to the patched releases, which clears the
+  advisories carried by those transitives (including the critical
+  `cross-spawn` command injection). `bun audit --prod` and `npm audit` in
+  `docs/remotion/` now both report nothing; the `Dependency audit` and
+  `OSV vulnerability scan` checks had been red since 2026-12-07.
 - **TOCTOU-hardened config + session-log initialisation (CWE-367).**
   `ensureConfigFile` (`src/config.ts`) and `enableSessionLog`
   (`src/sessionLog.ts`) replaced their `existsSync` check-then-`openSync("a")`

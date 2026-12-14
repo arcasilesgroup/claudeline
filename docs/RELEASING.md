@@ -93,6 +93,31 @@ this environment, so its protection rules gate every publish.
 Once a release has published successfully via OIDC, delete the old token:
 `Settings → Secrets and variables → Actions → NPM_TOKEN → Remove`.
 
+### 3. SonarCloud token
+
+The `SonarCloud` workflow (`.github/workflows/sonar.yml`) is fail-loud by
+purpose: a missing or rejected token turns the required check red rather than
+silently skipping analysis. It reads one repo secret, `SONAR_TOKEN`, and the
+project identity from `sonar-project.properties`:
+
+| Setting | Value |
+|---|---|
+| `sonar.projectKey` | `arcasilesgroup_claudeline` |
+| `sonar.organization` | `arcasilesgroup` |
+| Secret | `SONAR_TOKEN` — sonarcloud.io → My Account → Security → generate token |
+
+Rotate it with `gh secret set SONAR_TOKEN` (or repo **Settings → Secrets and
+variables → Actions**). A revoked, expired or under-scoped token is surfaced by
+the scanner as
+
+```text
+Failed to query JRE metadata: GET https://api.sonarcloud.io/analysis/jres… failed with HTTP 403 Forbidden
+```
+
+before any analysis runs — the fix is a fresh token, not a config change. Keep
+the keys above as they are when the package name changes: the npm package name
+is not part of the SonarCloud project identity.
+
 ## Cutting a release
 
 1. Bump `version` in `package.json` (the `VERSION` constant is sourced from it).
