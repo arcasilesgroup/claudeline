@@ -1,6 +1,6 @@
 # claudeline
 
-[![npm version](https://img.shields.io/npm/v/@arcasilesgroup/claudeline.svg?logo=npm)](https://www.npmjs.com/package/@arcasilesgroup/claudeline)
+[![npm version](https://img.shields.io/npm/v/@arcasiles/claudeline.svg?logo=npm)](https://www.npmjs.com/package/@arcasiles/claudeline)
 [![CI](https://github.com/arcasilesgroup/claudeline/actions/workflows/ci.yml/badge.svg)](https://github.com/arcasilesgroup/claudeline/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/arcasilesgroup/claudeline/actions/workflows/codeql.yml/badge.svg)](https://github.com/arcasilesgroup/claudeline/actions/workflows/codeql.yml)
 [![Security](https://github.com/arcasilesgroup/claudeline/actions/workflows/security.yml/badge.svg)](https://github.com/arcasilesgroup/claudeline/actions/workflows/security.yml)
@@ -71,11 +71,22 @@ Detects your platform, downloads the right Bun-compiled binary from the latest G
 
 ### npm (any platform with Node ≥ 18)
 
+The package is published on npmjs.com under the `@arcasiles` scope.
+
 ```bash
-npm install -g @arcasilesgroup/claudeline
-# or pnpm add -g @arcasilesgroup/claudeline
-# or bun install -g @arcasilesgroup/claudeline
+npm install -g @arcasiles/claudeline
+# or pnpm add -g @arcasiles/claudeline
+# or bun install -g @arcasiles/claudeline
 ```
+
+> **Upgrading from `@arcasilesgroup/claudeline`?** The package moved scope. Remove the
+> old install first so two copies of the `claudeline` binary do not compete on your
+> `PATH`:
+>
+> ```bash
+> npm uninstall -g @arcasilesgroup/claudeline
+> npm install -g @arcasiles/claudeline
+> ```
 
 ### Homebrew (macOS, Linux)
 

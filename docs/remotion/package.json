@@ -12,12 +12,12 @@
     "render:mp4:cli": "remotion render src/index.ts cli ../demo-cli.mp4 --width=1280 --height=680"
   },
   "dependencies": {
-    "@remotion/bundler": "4.0.485",
-    "@remotion/cli": "4.0.485",
-    "@remotion/renderer": "4.0.485",
+    "@remotion/bundler": "4.0.549",
+    "@remotion/cli": "4.0.549",
+    "@remotion/renderer": "4.0.549",
     "react": "19.2.7",
     "react-dom": "19.2.7",
-    "remotion": "4.0.485"
+    "remotion": "4.0.549"
   },
   "devDependencies": {
     "@types/react": "19.2.17",
@@ -26,7 +26,7 @@
     "webpack": "^5.108.4"
   },
   "overrides": {
-    "fast-uri": ">=3.1.2",
-    "ws": ">=8.20.1"
+    "fast-uri": ">=3.1.9",
+    "ws": ">=8.23.0"
   }
 }

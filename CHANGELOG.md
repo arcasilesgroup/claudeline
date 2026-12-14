@@ -7,8 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-14
+
 ### Changed
 
+- **Package moved to `@arcasiles/claudeline`.** Public Arcasiles packages are
+  published on npmjs.com under the `@arcasiles` scope; `@arcasilesgroup` is now
+  reserved for private packages on GitHub Packages. From this version on the
+  npm package is `@arcasiles/claudeline`. The `claudeline` binary, the CLI
+  surface, the config/session files under `~/.claudeline/` and the GitHub
+  repository are unchanged. To switch:
+
+  ```bash
+  npm uninstall -g @arcasilesgroup/claudeline
+  npm install -g @arcasiles/claudeline
+  ```
+
+  `@arcasilesgroup/claudeline` stays on npm with a deprecation notice pointing
+  here, so existing installs are migrated deliberately rather than silently.
+  Releases now publish to npmjs.com as `@arcasiles/claudeline` over OIDC
+  trusted publishing.
 - **Context window resolution for open/BYO models.** The context percentage
   segment now resolves accurate context window sizes for open models from
   live sources (OpenRouter, models.dev, LiteLLM) instead of falling back to a
@@ -43,6 +61,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+- **Known advisories cleared before the name move ships.** `zod` moves from
+  4.3.6 to 4.6.7 (GHSA-mrhx-c7xc-m3w5 — unbounded memory while validating
+  oversized constrained collections); the demo-video toolchain in
+  `docs/remotion/` moves from Remotion 4.0.485 to 4.0.549 and its `fast-uri` /
+  `ws` override floors rise to the patched releases, which clears the
+  advisories carried by those transitives (including the critical
+  `cross-spawn` command injection). `bun audit --prod` and `npm audit` in
+  `docs/remotion/` now both report nothing; the `Dependency audit` and
+  `OSV vulnerability scan` checks had been red since 2026-12-07.
 - **TOCTOU-hardened config + session-log initialisation (CWE-367).**
   `ensureConfigFile` (`src/config.ts`) and `enableSessionLog`
   (`src/sessionLog.ts`) replaced their `existsSync` check-then-`openSync("a")`
@@ -811,7 +838,8 @@ The first feature release on top of the 0.1.x security/quality groundwork.
 - Stdin and API responses validated by Zod schemas; malformed input is
   ignored and the CLI prints a safe fallback.
 
-[Unreleased]: https://github.com/arcasilesgroup/claudeline/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/arcasilesgroup/claudeline/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/arcasilesgroup/claudeline/compare/v0.4.4...v0.5.0
 [0.3.0]: https://github.com/arcasilesgroup/claudeline/compare/v0.2.5...v0.3.0
 [0.2.5]: https://github.com/arcasilesgroup/claudeline/compare/v0.2.4...v0.2.5
 [0.2.4]: https://github.com/arcasilesgroup/claudeline/compare/v0.2.3...v0.2.4

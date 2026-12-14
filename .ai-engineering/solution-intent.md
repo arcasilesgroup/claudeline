@@ -11,11 +11,11 @@
 |---|---|
 | Name | claudeline |
 | Org / Repo | arcasilesgroup/claudeline |
-| Version | 0.4.4 |
+| Version | 0.5.0 |
 | Status | Active development (spec-001 in progress) |
 | Stack | TypeScript (Node >= 18 / Bun) |
 | License | MIT |
-| Package | `@arcasilesgroup/claudeline` (npm, public) |
+| Package | `@arcasiles/claudeline` (npmjs.com, public) |
 
 ### 1.2 Objective
 
@@ -268,7 +268,7 @@ flowchart TB
 | Build | Bun | Single-file bundle (`bun build --target=node`) |
 | Pricing | OpenRouter, models.dev, LiteLLM | HTTPS GET, keyless |
 | Auth | OAuth token | Claude Code credential sources |
-| Distribution | npm | `@arcasilesgroup/claudeline` (public, provenance) |
+| Distribution | npm | `@arcasiles/claudeline` (public, provenance) |
 | VCS | GitHub | arcasilesgroup/claudeline |
 | IDE surface | Claude Code | Primary surface (stdin -> statusline) |
 
