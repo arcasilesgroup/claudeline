@@ -45,7 +45,7 @@ Before any P1 submission, verify:
 
 - [ ] One-line install works on a fresh macOS arm64
 - [ ] One-line install works on a fresh Linux x64 (cloud VM is fine)
-- [ ] `npm i -g @arcasilesgroup/claudeline` works on Windows (PowerShell shell)
+- [ ] `npm i -g @arcasiles/claudeline` works on Windows (PowerShell shell)
 - [ ] `claudeline doctor` shows zero warnings on all three
 - [ ] `demo-cli.gif` and `demo-statusline.gif` in README render at full resolution on github.com (not blurred)
 - [ ] Latest release page lists all 5 binaries + sha256 sidecars

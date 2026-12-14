@@ -7,8 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-14
+
 ### Changed
 
+- **Package moved to `@arcasiles/claudeline`.** Public Arcasiles packages are
+  published on npmjs.com under the `@arcasiles` scope; `@arcasilesgroup` is now
+  reserved for private packages on GitHub Packages. From this version on the
+  npm package is `@arcasiles/claudeline`. The `claudeline` binary, the CLI
+  surface, the config/session files under `~/.claudeline/` and the GitHub
+  repository are unchanged. To switch:
+
+  ```bash
+  npm uninstall -g @arcasilesgroup/claudeline
+  npm install -g @arcasiles/claudeline
+  ```
+
+  `@arcasilesgroup/claudeline` stays on npm with a deprecation notice pointing
+  here, so existing installs are migrated deliberately rather than silently.
+  Releases now publish to npmjs.com as `@arcasiles/claudeline` over OIDC
+  trusted publishing.
 - **Context window resolution for open/BYO models.** The context percentage
   segment now resolves accurate context window sizes for open models from
   live sources (OpenRouter, models.dev, LiteLLM) instead of falling back to a
@@ -811,7 +829,8 @@ The first feature release on top of the 0.1.x security/quality groundwork.
 - Stdin and API responses validated by Zod schemas; malformed input is
   ignored and the CLI prints a safe fallback.
 
-[Unreleased]: https://github.com/arcasilesgroup/claudeline/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/arcasilesgroup/claudeline/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/arcasilesgroup/claudeline/compare/v0.4.4...v0.5.0
 [0.3.0]: https://github.com/arcasilesgroup/claudeline/compare/v0.2.5...v0.3.0
 [0.2.5]: https://github.com/arcasilesgroup/claudeline/compare/v0.2.4...v0.2.5
 [0.2.4]: https://github.com/arcasilesgroup/claudeline/compare/v0.2.3...v0.2.4
