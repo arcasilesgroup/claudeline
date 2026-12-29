@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- **`semver` advisory cleared in the remotion demo.** The `docs/remotion/`
+  lock file resolved `semver` 7.5.3 and 7.8.5, both carrying
+  GHSA-rfgr-cjwv-66j6 (CVE-2026-137201 — ReDoS in range parsing, medium).
+  An npm override floor of `semver >=7.8.6` now resolves every `semver`
+  entry to the patched release, clearing the `OSV vulnerability scan`
+  failure on `main`. The demo project is not part of the published
+  package, so shipped code is unchanged.
+
 ## [0.5.0] - 2026-12-14
 
 ### Changed
