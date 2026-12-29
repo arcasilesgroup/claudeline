@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { appearAt, BASE_COLORS, FONT } from "./_helpers.js";
+import { appearAt, BASE_COLORS, FONT } from "./_helpers";
 
 // CLI demo wants its own `dim` and `rule` shades — the doctor reveal is
 // busier than the statusline ribbon, so a slightly higher-contrast `dim`

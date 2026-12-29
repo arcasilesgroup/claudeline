@@ -6,7 +6,7 @@ import {
   colorForPct,
   EXTRA_COLORS,
   FONT,
-} from "./_helpers.js";
+} from "./_helpers";
 
 // Statusline composition needs the badge palette (blue/orange/magenta)
 // plus a slightly more transparent `dim` than the doctor demo.

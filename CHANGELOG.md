@@ -15,6 +15,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   custom `deps-bun-update.yml` workflow, which needed a GitHub App key that was
   never added and failed on every run, is removed. See `CONTRIBUTING.md`.
 
+### Fixed
+
+- **README demo gifs render again.** The `docs/remotion/` compositions
+  imported `./_helpers.js`, a path webpack cannot map to `_helpers.ts`, so
+  `remotion bundle` and every `render:*` script stopped before drawing a
+  frame. The demo project is not part of the published package, so shipped
+  code is unchanged.
+
 ### Security
 
 - **`semver` advisory cleared in the remotion demo.** The `docs/remotion/`
