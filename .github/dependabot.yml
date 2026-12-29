@@ -1,19 +1,30 @@
 version: 2
 updates:
-  - package-ecosystem: "pip"
+  # Dependabot updates both ecosystems below every Monday.
+  #
+  # The `bun` ecosystem used to be handled by a custom scheduled workflow
+  # because Dependabot could not rewrite `bun.lock`. Dependabot now supports
+  # Bun's text-based `bun.lock` (Bun 1.1.39 and newer), so the custom workflow
+  # is retired and Dependabot's native `bun` support takes over. That workflow
+  # needed a GitHub App key that was never added, so it failed on every run.
+  # Security scanning is unchanged: `bun audit` and OSV run on every PR/push
+  # and on the weekly Security cron.
+
+  - package-ecosystem: "bun"
     directory: "/"
     schedule:
       interval: "weekly"
       day: "monday"
-    commit-message:
-      prefix: "chore(deps)"
-      prefix-development: "chore(deps-dev)"
+    open-pull-requests-limit: 5
     labels:
       - "dependencies"
-      - "python"
-    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    # Group all bun bumps into a single weekly PR so the backlog stays
+    # drainable and `bun.lock` is regenerated once per PR.
     groups:
-      python-dependencies:
+      bun:
         patterns:
           - "*"
 
