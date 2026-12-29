@@ -1,6 +1,7 @@
 version: 2
 updates:
-  # Dependabot updates both ecosystems below every Monday.
+  # Dependabot checks both ecosystems below every Monday and opens update
+  # pull requests when there are any.
   #
   # The `bun` ecosystem used to be handled by a custom scheduled workflow
   # because Dependabot could not rewrite `bun.lock`. Dependabot now supports

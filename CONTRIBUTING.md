@@ -64,8 +64,8 @@ claudeline uninstall # to revert
 
 ## Dependency updates
 
-Dependabot keeps this project's dependencies current. Every Monday it opens one
-pull request per ecosystem, labelled `dependencies`:
+Dependabot checks this project's dependencies every Monday and opens a
+pull request per ecosystem when updates are available, labelled `dependencies`:
 
 - **bun**: updates `package.json` and regenerates `bun.lock` in the same pull
   request, so `bun install --frozen-lockfile` stays green. Dependabot reads

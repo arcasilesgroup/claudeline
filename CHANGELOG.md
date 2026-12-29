@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Dependency updates now run through Dependabot. `.github/dependabot.yml` gains
+- Root dependency updates now run through Dependabot. `.github/dependabot.yml` gains
   a weekly `bun` entry that updates `package.json` and regenerates `bun.lock` in
   the same pull request, so `bun install --frozen-lockfile` stays green; the
   custom `deps-bun-update.yml` workflow, which needed a GitHub App key that was
