@@ -6,8 +6,6 @@
 
 <!-- WHY is this change needed? Link to spec if applicable. -->
 
-**Spec:** <!-- https://github.com/arcasilesgroup/ai-engineering/blob/main/.ai-engineering/specs/spec.md -->
-
 ## How
 
 <!-- HOW does it work? Key implementation details. -->
@@ -19,10 +17,8 @@
 
 ## Verification
 
-- [ ] `ruff check` passes
-- [ ] `ruff format --check` passes
-- [ ] `ty check` passes
-- [ ] `uv run pytest` passes
+- [ ] `bun test` passes
+- [ ] `bunx tsc --noEmit` is clean
 - [ ] `gitleaks detect` — no leaks
 - [ ] No `--no-verify` used in any git command
 - [ ] CHANGELOG.md updated (if user-facing)
