@@ -61,6 +61,10 @@ The threat surfaces we care about, in order:
 5. **Cache file permissions.** The cache is created with `0o700` on the
    directory and `0o600` on the file. It only contains rate-limit
    metadata returned by the API — no tokens.
+6. **Supply-chain integrity.** Dependency lock files are checked in. When an
+   upstream transitive dependency remains below a patched release, a targeted
+   npm or Bun override enforces the minimum safe version without widening the
+   runtime dependency surface.
 
 ## Out of scope
 

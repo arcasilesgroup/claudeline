@@ -25,6 +25,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+- **`ws` advisories cleared in the remotion demo.** The `docs/remotion/`
+  lock file resolved `ws` 8.23.0 through `@remotion/renderer`. An npm override
+  floor of `ws >=8.23.4` now resolves the dependency to a patched release. The
+  demo project is not part of the published package, so shipped code is
+  unchanged.
 - **`semver` advisory cleared in the remotion demo.** The `docs/remotion/`
   lock file resolved `semver` 7.5.3 and 7.8.5, both carrying
   GHSA-rfgr-cjwv-66j6 (CVE-2026-137201 — ReDoS in range parsing, medium).
